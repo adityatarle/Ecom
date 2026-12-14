@@ -79,8 +79,11 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');
     Route::post('/checkout/process', [CheckoutController::class, 'placeOrder'])->name('checkout.process');
-    Route::get('/orders/{order}', [CheckoutController::class, 'showOrder'])->name('orders.show');
+    Route::post('/checkout/razorpay/verify', [CheckoutController::class, 'verifyRazorpay'])->name('checkout.razorpay.verify');
+    Route::post('/checkout/razorpay/cancel', [CheckoutController::class, 'cancelRazorpay'])->name('checkout.razorpay.cancel');
     Route::get('/orders', [CheckoutController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{order}/booking', [CheckoutController::class, 'booking'])->name('orders.booking');
+    Route::get('/orders/{order}', [CheckoutController::class, 'showOrder'])->name('orders.show');
 
 
     // Route::get('/orders/{order}', function (string $id) {

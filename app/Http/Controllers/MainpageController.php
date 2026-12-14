@@ -22,10 +22,10 @@ class MainpageController extends Controller
     public function index(Request $request)
     {
         // Fetch all products
-        $products = Product::all();
+        $products = Product::with(['images', 'category'])->get();
 
         // Fetch all product categories
-        $categories = ProductCategory::all();
+        $categories = ProductCategory::with('subcategories')->get();
 
         // Organize products by category (for easier display in tabs)
         $productsByCategory = [];
@@ -124,7 +124,8 @@ class MainpageController extends Controller
         $min_price = $request->input('min_price');
         $max_price = $request->input('max_price');
 
-        $products = Product::when($category && $category != 'all', function ($query) use ($category) {
+        $products = Product::with(['images', 'category'])
+            ->when($category && $category != 'all', function ($query) use ($category) {
             $query->whereHas('category', function ($q) use ($category) {
                 $q->where('name', $category);
             });
@@ -140,7 +141,7 @@ class MainpageController extends Controller
             })
             ->get();
 
-        $categories = ProductCategory::all();
+        $categories = ProductCategory::with('subcategories')->get();
 
         if ($request->ajax()) {
             return view('partials.product_grid', ['products' => $products])->render();

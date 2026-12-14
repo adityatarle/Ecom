@@ -22,7 +22,7 @@
      public function boot(): void
      {
          View::composer('*', function ($view) {
-             $categories = ProductCategory::all();
+             $categories = ProductCategory::with('subcategories')->get();
              $view->with('categories', $categories);
          });
      }

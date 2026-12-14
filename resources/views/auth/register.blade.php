@@ -1,77 +1,47 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Register') }}</div>
+<div class="w-full max-w-md border border-white/10 bg-ink-soft/80 p-8 shadow-2xl backdrop-blur">
+    <h1 class="font-display text-3xl font-semibold tracking-tight">Create account</h1>
+    <p class="mt-2 text-sm text-stone/70">Join SK Ornaments</p>
 
-                <div class="card-body">
-                    <form method="POST" action="{{ route('register') }}">
-                        @csrf
+    <form method="POST" action="{{ route('register') }}" class="mt-8 space-y-5">
+        @csrf
 
-                        <div class="row mb-3">
-                            <label for="name" class="col-md-4 col-form-label text-md-end">{{ __('Name') }}</label>
+        <label class="block text-sm">
+            <span class="text-stone/70">Name</span>
+            <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name"
+                   class="input-store mt-1 @error('name') border-red-400 @enderror">
+            @error('name')
+                <span class="mt-1 block text-xs text-red-300">{{ $message }}</span>
+            @enderror
+        </label>
 
-                            <div class="col-md-6">
-                                <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
+        <label class="block text-sm">
+            <span class="text-stone/70">Email</span>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
+                   class="input-store mt-1 @error('email') border-red-400 @enderror">
+            @error('email')
+                <span class="mt-1 block text-xs text-red-300">{{ $message }}</span>
+            @enderror
+        </label>
 
-                                @error('name')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
+        <label class="block text-sm">
+            <span class="text-stone/70">Password</span>
+            <input id="password" type="password" name="password" required autocomplete="new-password"
+                   class="input-store mt-1 @error('password') border-red-400 @enderror">
+            @error('password')
+                <span class="mt-1 block text-xs text-red-300">{{ $message }}</span>
+            @enderror
+        </label>
 
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
+        <label class="block text-sm">
+            <span class="text-stone/70">Confirm password</span>
+            <input id="password-confirm" type="password" name="password_confirmation" required autocomplete="new-password"
+                   class="input-store mt-1">
+        </label>
 
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="password-confirm" class="col-md-4 col-form-label text-md-end">{{ __('Confirm Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
-                            </div>
-                        </div>
-
-                        <div class="row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Register') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+        <button type="submit" class="btn-gold w-full">Register</button>
+    </form>
 </div>
 @endsection

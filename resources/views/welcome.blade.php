@@ -1,405 +1,135 @@
 @include('layout.header')
 
-<!--slider area start-->
-<div class="slider_area home_slider_three owl-carousel">
-    <div class="single_slider" data-bgimg="assets/img/slider/banner.jpg">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-12">
-                    <div class="slider_content">
-                        <p>exclusive offer -10% off this week</p>
-                        <h1>Rings For Women </h1>
-                        <p class="slider_price">starting at <span>$2.199.oo</span></p>
-                        <a class="button" href="shop.html">shopping now</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+@php
+    $demoProducts = config('storefront.demo_products');
+    $hasProducts = collect($productsByCategory['All'] ?? [])->isNotEmpty();
+@endphp
+
+{{-- Full-bleed hero --}}
+<section class="relative isolate min-h-[88vh] overflow-hidden bg-atelier text-white">
+    <div class="absolute inset-0 opacity-45">
+        <img src="{{ config('storefront.hero_image') }}" alt="" class="h-full w-full object-cover mix-blend-luminosity" referrerpolicy="no-referrer">
     </div>
-    <div class="single_slider" data-bgimg="assets/img/slider/slider5.jpg">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-12">
-                    <div class="slider_content">
-                        <p>exclusive offer -10% off this week</p>
-                        <h1>Rings For Women</h1>
-                        <p class="slider_price">starting at <span>$2.199.oo</span></p>
-                        <a class="button" href="shop.html">shopping now</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/20"></div>
+    <div class="absolute -right-20 top-24 h-64 w-64 rounded-full bg-gold/20 blur-3xl animate-soft-pulse"></div>
 
-<!--slider area end-->
-
-<!--shipping area start-->
-<div class="shipping_area shipping_two">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-3 col-md-6">
-                <div class="single-shipping">
-                    <div class="shipping_icone icone_1">
-
-                    </div>
-                    <div class="shipping_content">
-                        <h3>Free Shipping</h3>
-                        <p>Free shipping on all order</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="single-shipping">
-                    <div class="shipping_icone icone_2">
-
-                    </div>
-                    <div class="shipping_content">
-                        <h3>Money Return</h3>
-                        <p>Back guarantee under 7 days</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="single-shipping">
-                    <div class="shipping_icone icone_3">
-
-                    </div>
-                    <div class="shipping_content">
-                        <h3>Member Discount</h3>
-                        <p>Onevery order over $120.00</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="single-shipping">
-                    <div class="shipping_icone icone_4">
-
-                    </div>
-                    <div class="shipping_content">
-                        <h3>Online Support</h3>
-                        <p>Support online 24 hours a day</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!--shipping area end-->
-
-<!--product section area start-->
-<!--product section area start-->
-<section class="py-5" id="products-section" style="background-color: white; color: black;">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="bootstrap-tabs product-tabs">
-                    <div class="d-flex justify-content-center border-bottom my-5"> <!-- Centering the tab buttons -->
-                        <!--Product Tab Buttons-->
-                        <div class="product_tab_button">
-                            <ul class="nav" role="tablist">
-                                <li class="nav-item">
-                                    <a class="nav-link {{ request('category') == null || request('category') == 'all' ? 'active' : '' }}" data-bs-toggle="tab" href="#nav-all" role="tab" aria-controls="nav-all" aria-selected="{{ request('category') == null || request('category') == 'all' ? 'true' : 'false' }}">All</a>
-                                </li>
-                                @foreach ($categories as $category)
-                                <li class="nav-item">
-                                    <a class="nav-link {{ request('category') == $category->name ? 'active' : '' }}" data-bs-toggle="tab" href="#nav-{{ Str::slug($category->name) }}" role="tab" aria-controls="nav-{{ Str::slug($category->name) }}" aria-selected="{{ request('category') == $category->name ? 'true' : 'false' }}">{{ $category->name }}</a>
-                                </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                        <!-- End Product Tab Buttons -->
-                    </div>
-                    <div class="tab-content" id="nav-tabContent">
-                        <div class="tab-pane fade show {{ request('category') == null || request('category') == 'all' ? 'active' : '' }}" id="nav-all" role="tabpanel" aria-labelledby="nav-all-tab">
-                            <div class="product-grid row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5">
-                                @foreach ($productsByCategory['All'] as $product)
-                                <div class="col"> <!-- product_column3 grid system use -->
-                                    <div class="single_product">
-                                        <div class="product_thumb">
-                                            <a class="primary_img" href="{{ route('product.details', $product->id) }}"><img src="{{ $product->images->first() ? asset($product->images->first()->image_path) : asset('images/no-image.png') }}" alt=""></a>
-                                            <a class="secondary_img" href="{{ route('product.details', $product->id) }}"><img src="{{ $product->images->first() ? asset($product->images->first()->image_path) : asset('images/no-image.png') }}" alt=""></a>
-                                            <div class="quick_button">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#modal_box" data-placement="top" data-original-title="quick view"> quick view</a>
-                                            </div>
-                                        </div>
-                                        <div class="product_content">
-                                            <div class="tag_cate">
-                                                <a href="#">Clothing,</a>
-                                                <a href="#">Potato chips</a>
-                                            </div>
-                                            <h3><a href="{{ route('product.details', $product->id) }}">{{ $product->name }}</a></h3>
-                                            <div class="price_box">
-                                                @if($product->old_price)
-                                                <span class="old_price">${{ $product->old_price }}</span>
-                                                @endif
-                                                <span class="current_price">${{ $product->price }}</span>
-                                            </div>
-                                            <div class="product_hover">
-                                                <div class="product_ratings">
-                                                    <ul>
-                                                        <li><a href="#"><i class="ion-ios-star-outline"></i></a></li>
-                                                        <li><a href="#"><i class="ion-ios-star-outline"></i></a></li>
-                                                        <li><a href="#"><i class="ion-ios-star-outline"></i></a></li>
-                                                        <li><a href="#"><i class="ion-ios-star-outline"></i></a></li>
-                                                        <li><a href="#"><i class="ion-ios-star-outline"></i></a></li>
-                                                    </ul>
-                                                </div>
-                                                <!-- <div class="product_desc">
-                                                <p>{!! $product->description !!}</p>
-
-                                                </div> -->
-                                                <div class="action_links">
-                                                    <ul>
-                                                        <li>
-                                                            <a href="#" class="add_to_wishlist" data-id="{{ $product->id }}" title="Add to Wishlist">
-                                                                ❤️
-                                                            </a>
-                                                        </li>
-                                                        <li class="add_to_cart"><a href="#" class="add_to_cart1" data-id="{{ $product->id }}" title="add to cart">add to cart</a></li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div> <!-- product_column3 grid system use -->
-                                @endforeach
-                            </div>
-                        </div>
-                        @foreach ($categories as $category)
-                        <div class="tab-pane fade {{ request('category') == $category->name ? 'show active' : '' }}" id="nav-{{ Str::slug($category->name) }}" role="tabpanel" aria-labelledby="nav-{{ Str::slug($category->name) }}-tab">
-                            <div class="product-grid row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5">
-                                @if (isset($productsByCategory[$category->name]))
-                                @foreach ($productsByCategory[$category->name] as $product)
-                                <div class="col"> <!-- product_column3 grid system use -->
-                                    <div class="single_product">
-                                        <div class="product_thumb">
-                                            <a class="primary_img" href="{{ route('product.details', $product->id) }}"><img src="{{ $product->images->first() ? asset($product->images->first()->image_path) : asset('images/no-image.png') }}" alt="{{ $product->name }}"></a>
-                                            <a class="secondary_img" href="{{ route('product.details', $product->id) }}"><img src="{{ $product->images->count() > 1 ? asset($product->images[1]->image_path) : asset($product->images->first() ? asset($product->images->first()->image_path) : asset('images/no-image.png')) }}" alt="{{ $product->name }}"></a>
-                                            <div class="quick_button">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#modal_box" data-placement="top" data-original-title="quick view"> quick view</a>
-                                            </div>
-                                        </div>
-                                        <div class="product_content">
-                                            <div class="tag_cate">
-                                                @if ($product->category)
-                                                <a href="#">{{ $product->category->name }}</a>
-                                                @endif
-                                            </div>
-                                            <h3><a href="{{ route('product.details', $product->id) }}">{{ $product->name }}</a></h3>
-                                            <div class="price_box">
-                                                @if ($product->old_price)
-                                                <span class="old_price">₹{{ number_format($product->old_price, 2) }}</span>
-                                                @endif
-                                                <span class="current_price">₹{{ number_format($product->price, 2) }}</span>
-                                            </div>
-                                            <div class="product_hover">
-                                                <div class="product_ratings">
-                                                    {{-- Implement your rating display logic here --}}
-                                                </div>
-                                                <div class="product_desc">
-                                                    <p>{{ $product->description }}</p>
-                                                </div>
-                                                <div class="action_links">
-                                                    <ul>
-                                                        <li>
-                                                            <form action="{{ route('wishlist.add', $product->id) }}" method="POST">
-                                                                @csrf
-                                                                <button type="submit" data-placement="top" title="Add to Wishlist" data-bs-toggle="tooltip">
-                                                                    <span class="icon icon-Heart"></span>
-                                                                </button>
-                                                            </form>
-                                                        </li>
-                                                        <li class="add_to_cart"><a href="{{ route('cart.add', $product->id) }}" title="add to cart">add to cart</a></li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div> <!-- product_column3 grid system use -->
-                                @endforeach
-                                @else
-                                <p>No Products for this category</p>
-                                @endif
-                            </div>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
+    <div class="container-store relative flex min-h-[88vh] flex-col justify-end pb-16 pt-28 sm:justify-center sm:pb-24">
+        <p class="animate-fade-up font-display text-sm font-semibold uppercase tracking-[0.35em] text-gold">SK Ornaments</p>
+        <h1 class="animate-fade-up-delay mt-4 max-w-3xl font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Jewelry shaped for light, made to last.
+        </h1>
+        <p class="animate-fade-up-late mt-5 max-w-lg text-base text-stone/80 sm:text-lg">
+            Discover Jaipur-crafted rings, necklaces, and heirloom pieces — quiet luxury for every day.
+        </p>
+        <div class="animate-fade-up-late mt-8 flex flex-wrap gap-3">
+            <a href="{{ route('products') }}" class="btn-gold">Shop collection</a>
+            <a href="#collections" class="btn-ghost-light">Browse categories</a>
         </div>
     </div>
 </section>
-<!--product section area end-->
-<!--product section area end-->
 
-<!--banner fullwidth start-->
-<section class="banner_fullwidth">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-12">
-                <div class="banner_text">
-                    <p>Sale Off 20% All Products</p>
-                    <h2>New Trending Collection</h2>
-                    <span>We Believe That Good Design is Always in Season</span>
-                    <a href="shop.html">shopping Now</a>
+{{-- Collections --}}
+<section id="collections" class="relative bg-mesh py-20">
+    <div class="container-store">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h2 class="section-title">The collection</h2>
+                <p class="section-copy">Explore pieces by category — curated for clarity, not clutter.</p>
+            </div>
+            <a href="{{ route('products') }}" class="nav-link text-gold-dim">View all →</a>
+        </div>
 
+        @if ($hasProducts)
+            <div class="mt-10 flex flex-wrap gap-2 border-b border-ink/10 pb-4" role="tablist">
+                <button type="button" class="collection-tab rounded-sm bg-ink px-4 py-2 font-display text-sm font-semibold text-white transition" data-tab="all" data-active="true">All</button>
+                @foreach ($categories as $category)
+                    <button type="button" class="collection-tab rounded-sm px-4 py-2 font-display text-sm font-semibold text-mist transition hover:text-ink" data-tab="{{ Str::slug($category->name) }}" data-active="false">
+                        {{ $category->name }}
+                    </button>
+                @endforeach
+            </div>
+
+            <div class="mt-10">
+                <div class="collection-panel grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-panel="all">
+                    @foreach (($productsByCategory['All'] ?? []) as $product)
+                        <x-product-card :product="$product" />
+                    @endforeach
                 </div>
 
+                @foreach ($categories as $category)
+                    <div class="collection-panel mt-10 hidden grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-panel="{{ Str::slug($category->name) }}">
+                        @forelse (($productsByCategory[$category->name] ?? []) as $product)
+                            <x-product-card :product="$product" />
+                        @empty
+                            <p class="col-span-full text-mist">No products in {{ $category->name }} yet.</p>
+                        @endforelse
+                    </div>
+                @endforeach
             </div>
+        @else
+            <p class="mt-6 text-sm text-mist">Preview with sample jewelry photos — replace with your catalog anytime.</p>
+            <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                @foreach ($demoProducts as $demo)
+                    <x-demo-product-card :product="$demo" />
+                @endforeach
+            </div>
+        @endif
+    </div>
+</section>
+
+{{-- Atmosphere band --}}
+<section class="relative overflow-hidden bg-ink py-24 text-white">
+    <div class="absolute inset-0 opacity-35">
+        <img src="{{ config('storefront.band_image') }}" alt="" class="h-full w-full object-cover" referrerpolicy="no-referrer">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-transparent"></div>
+    <div class="container-store relative">
+        <p class="font-display text-sm font-semibold uppercase tracking-[0.3em] text-gold">Jaipur atelier</p>
+        <h2 class="mt-4 max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            New season forms, same quiet craft.
+        </h2>
+        <p class="mt-4 max-w-md text-stone/75">
+            Gold tones, precise stones, and silhouettes designed to move with you.
+        </p>
+        <a href="{{ route('products') }}" class="btn-gold mt-8">Shop now</a>
+    </div>
+</section>
+
+{{-- Promise strip --}}
+<section class="border-y border-ink/5 bg-white py-14">
+    <div class="container-store grid gap-8 sm:grid-cols-3">
+        <div>
+            <h3 class="font-display text-lg font-semibold">Complimentary shipping</h3>
+            <p class="mt-2 text-sm text-mist">On every order across India.</p>
+        </div>
+        <div>
+            <h3 class="font-display text-lg font-semibold">7-day returns</h3>
+            <p class="mt-2 text-sm text-mist">Easy exchange if the fit isn’t right.</p>
+        </div>
+        <div>
+            <h3 class="font-display text-lg font-semibold">Hallmarked craft</h3>
+            <p class="mt-2 text-sm text-mist">Transparent pricing with metal & stone breakup.</p>
         </div>
     </div>
 </section>
-<!--banner area end-->
 
-<!--blog section area start-->
-<section class="blog_section">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <div class="section_title">
-                    <h2>Monsta News</h2>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="blog_wrapper blog_column3 owl-carousel">
-                <div class="col-lg-4">
-                    <div class="single_blog">
-                        <div class="blog_thumb">
-                            <a href="blog-details.html"><img src="assets/img/blog/blog1.jpg" alt=""></a>
-                        </div>
-                        <div class="blog_content">
-                            <h3><a href="blog-details.html">Blog image post</a></h3>
-                            <div class="author_name">
-                                <p>
-                                    <span>by</span>
-                                    <span class="themes">admin</span>
-                                    / 30 Oct 2018
-                                </p>
-
-                            </div>
-
-                            <div class="post_desc">
-                                <p>Donec vitae hendrerit arcu, sit amet faucibus nisl. Cras pretium arcu ex. Aenean posuere libero eu augue condimentum rhoncus. Praesent</p>
-                            </div>
-                            <div class="read_more">
-                                <a href="blog-details.html">read more</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="single_blog">
-                        <div class="blog_thumb">
-                            <a href="blog-details.html"><img src="assets/img/blog/blog2.jpg" alt=""></a>
-                        </div>
-                        <div class="blog_content">
-                            <h3><a href="blog-details.html">Post with Gallery</a></h3>
-                            <div class="author_name">
-                                <p>
-                                    <span>by</span>
-                                    <span class="themes">admin</span>
-                                    / 30 Oct 2018
-                                </p>
-
-                            </div>
-                            <div class="post_desc">
-                                <p>Donec vitae hendrerit arcu, sit amet faucibus nisl. Cras pretium arcu ex. Aenean posuere libero eu augue condimentum rhoncus. Praesent</p>
-                            </div>
-                            <div class="read_more">
-                                <a href="blog-details.html">read more</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="single_blog">
-                        <div class="blog_thumb">
-                            <a href="blog-details.html"><img src="assets/img/blog/blog3.jpg" alt=""></a>
-                        </div>
-                        <div class="blog_content">
-                            <h3><a href="blog-details.html">Post with Video</a></h3>
-                            <div class="author_name">
-                                <p>
-                                    <span>by</span>
-                                    <span class="themes">admin</span>
-                                    / 30 Oct 2018
-                                </p>
-
-                            </div>
-                            <div class="post_desc">
-                                <p>Donec vitae hendrerit arcu, sit amet faucibus nisl. Cras pretium arcu ex. Aenean posuere libero eu augue condimentum rhoncus. Praesent</p>
-                            </div>
-                            <div class="read_more">
-                                <a href="blog-details.html">read more</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="single_blog">
-                        <div class="blog_thumb">
-                            <a href="blog-details.html"><img src="assets/img/blog/blog2.jpg" alt=""></a>
-                        </div>
-                        <div class="blog_content">
-                            <h3><a href="blog-details.html">Maecenas ultricies</a></h3>
-                            <div class="author_name">
-                                <p>
-                                    <span>by</span>
-                                    <span class="themes">admin</span>
-                                    / 30 Oct 2018
-                                </p>
-
-                            </div>
-                            <div class="post_desc">
-                                <p>Donec vitae hendrerit arcu, sit amet faucibus nisl. Cras pretium arcu ex. Aenean posuere libero eu augue condimentum rhoncus. Praesent</p>
-                            </div>
-                            <div class="read_more">
-                                <a href="blog-details.html">read more</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<!--blog section area end-->
-
-<!--Newsletter area start-->
-<div class="newsletter_area">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <div class="newsletter_content">
-                    <h2>Our Newsletter</h2>
-                    <p>Get E-mail updates about our latest shop and special offers.</p>
-                    <div class="subscribe_form">
-                        <form id="mc-form" class="mc-form footer-newsletter">
-                            <input id="mc-email" type="email" autocomplete="off" placeholder="Email address..." />
-                            <button id="mc-submit">Subscribe</button>
-                        </form>
-                        <!-- mailchimp-alerts Start -->
-                        <div class="mailchimp-alerts text-centre">
-                            <div class="mailchimp-submitting"></div><!-- mailchimp-submitting end -->
-                            <div class="mailchimp-success"></div><!-- mailchimp-success end -->
-                            <div class="mailchimp-error"></div><!-- mailchimp-error end -->
-                        </div><!-- mailchimp-alerts end -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!--Newsletter area start-->
-
-
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-
-
-
-
+@if ($hasProducts)
+<script>
+    document.querySelectorAll('.collection-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const id = tab.dataset.tab;
+            document.querySelectorAll('.collection-tab').forEach((t) => {
+                t.dataset.active = t === tab ? 'true' : 'false';
+                t.classList.toggle('bg-ink', t === tab);
+                t.classList.toggle('text-white', t === tab);
+                t.classList.toggle('text-mist', t !== tab);
+            });
+            document.querySelectorAll('.collection-panel').forEach((panel) => {
+                panel.classList.toggle('hidden', panel.dataset.panel !== id);
+            });
+        });
+    });
+</script>
+@endif
 
 @include('layout.footer')

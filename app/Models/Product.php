@@ -18,14 +18,21 @@ class Product extends Model
         'name',
         'description',
         'price',
+        'stock',
         'image_path',
         'category_id',
         'sub_category_id'
     ];
 
      protected $casts = [
-        'price' => 'decimal:2' //Cast the price column to a decimal with two places after the decimal
+        'price' => 'decimal:2', //Cast the price column to a decimal with two places after the decimal
+        'stock' => 'integer',
     ];
+
+    public function hasStock(int $qty = 1): bool
+    {
+        return $this->stock >= $qty;
+    }
 
     /**
      * Get the category that owns the product.

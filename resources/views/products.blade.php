@@ -1,162 +1,94 @@
 @include('layout.header')
 
-<style>
-    /* Basic styling for the filter widget */
-    .widget_filter {
-        margin-bottom: 20px;
-        padding: 15px;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-    }
+<section class="border-b border-ink/5 bg-mesh py-12">
+    <div class="container-store">
+        <p class="font-display text-xs font-semibold uppercase tracking-[0.25em] text-gold-dim">Catalog</p>
+        <h1 class="mt-2 font-display text-4xl font-semibold tracking-tight">All jewelry</h1>
+        <p class="mt-3 max-w-xl text-mist">Filter by category and price to find the right piece.</p>
+    </div>
+</section>
 
-    .widget_filter h2 {
-        font-size: 1.2em;
-        margin-bottom: 10px;
-    }
-
-    /* Styling for the slider range container */
-    #slider-range {
-        margin-bottom: 15px;
-    }
-
-    /* Styling for the price amount display */
-    #amount {
-        width: 100%;
-        padding: 8px;
-        margin-bottom: 10px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        box-sizing: border-box;
-    }
-
-    /* Styling for the filter button */
-    .widget_filter button {
-        background-color: #007bff;
-        color: white;
-        padding: 10px 15px;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-    }
-
-    .widget_filter button:hover {
-        background-color: #0056b3;
-    }
-</style>
-<!--shop  area start-->
-<div class="shop_area shop_reverse">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-3 col-md-12">
-                <!-- sidebar widget start -->
-                <div class="sidebar_widget">
-                    <div class="widget_list widget_categories">
-                        <h2>Categories</h2>
-                        <ul>
-                            @foreach($categories as $category)
-                            <li><a href="#" data-category="{{ $category->name }}" class="category-filter">{{ $category->name }}</a></li>
-                            @endforeach
-                        </ul>
-                    </div>
-                    <div class="widget_list widget_filter">
-                        <h2>Filter by price</h2>
-                        <form id="price-filter-form" action="{{ route('products') }}" method="GET">
-                            <input type="hidden" name="category" id="filter-category" value="{{ request('category') }}">
-                            <div id="slider-range"></div>
-                            <input type="text" name="amount" id="amount" readonly style="border:0; color:#f6931f; font-weight:bold;">
-                            <input type="hidden" id="min_price" name="min_price" value="">
-                            <input type="hidden" id="max_price" name="max_price" value="">
-                            <button type="submit">Filter</button>
-                        </form>
-                    </div>
-                    <!-- ... rest of your sidebar widgets ... -->
-                </div>
-                <!-- sidebar widget end -->
+<section class="py-12">
+    <div class="container-store grid gap-10 lg:grid-cols-[16rem_1fr]">
+        <aside class="space-y-8">
+            <div>
+                <h2 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink">Categories</h2>
+                <ul class="mt-4 space-y-1">
+                    <li>
+                        <button type="button" class="category-filter w-full px-3 py-2 text-left text-sm transition hover:bg-white {{ !request('category') ? 'bg-white font-semibold text-ink' : 'text-mist' }}" data-category="">
+                            All
+                        </button>
+                    </li>
+                    @foreach($categories as $category)
+                        <li>
+                            <button type="button" class="category-filter w-full px-3 py-2 text-left text-sm transition hover:bg-white {{ request('category') === $category->name ? 'bg-white font-semibold text-ink' : 'text-mist' }}" data-category="{{ $category->name }}">
+                                {{ $category->name }}
+                            </button>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
-            <div class="col-lg-9 col-md-12">
-                <!-- shop wrapper start -->
-                <!-- shop toolbar start -->
-                <div class="shop_toolbar">
-                    <!-- ... your toolbar ... -->
-                </div>
-                <!-- shop toolbar end -->
 
-                <!-- shop tab product start -->
-                <div class="tab-content">
-                    <div class="tab-pane grid_view fade show active" id="large" role="tabpanel">
-                        <div id="product-grid-container">
-                            @include('partials.product_grid')
-                        </div>
+            <div>
+                <h2 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink">Price</h2>
+                <form id="price-filter-form" class="mt-4 space-y-4" action="{{ route('products') }}" method="GET">
+                    <input type="hidden" name="category" id="filter-category" value="{{ request('category') }}">
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="block text-xs text-mist">
+                            Min
+                            <input type="number" id="min_price" name="min_price" value="{{ request('min_price', 0) }}" min="0" class="input-store mt-1 !py-2 text-sm">
+                        </label>
+                        <label class="block text-xs text-mist">
+                            Max
+                            <input type="number" id="max_price" name="max_price" value="{{ request('max_price', 100000) }}" min="0" class="input-store mt-1 !py-2 text-sm">
+                        </label>
                     </div>
-                    <!-- shop tab product end -->
-                </div>
-                <!-- shop wrapper end -->
+                    <button type="submit" class="btn-ink w-full !py-2.5 text-xs">Apply filter</button>
+                </form>
             </div>
+        </aside>
+
+        <div id="product-grid-container">
+            @include('partials.product_grid')
         </div>
     </div>
-</div>
-<!-- shop area end -->
+</section>
 
 <script>
-    $(function() {
-
-        // Category filter click handler
-        $('.category-filter').on('click', function(e) {
-            e.preventDefault();  // Prevent the link from navigating
-            var category = $(this).data('category');
-            $('#filter-category').val(category); // Set category to hidden form field for price filter
-            updateProducts(category, $('#min_price').val(), $('#max_price').val());
-        });
-
-        // Price slider
-        $("#slider-range").slider({
-            range: true,
-            min: 0,
-            max: 10000,
-            values: [0, 10000],
-            slide: function(event, ui) {
-                $("#amount").val("$" + ui.values[0] + " - $" + ui.values[1]);
-                $("#min_price").val(ui.values[0]);
-                $("#max_price").val(ui.values[1]);
-            },
-            stop: function(event, ui) {
-                // Call function on slider stop
-                updateProducts($('#filter-category').val(), ui.values[0], ui.values[1]);
-            }
-        });
-
-        $("#amount").val("$" + $("#slider-range").slider("values", 0) +
-            " - $" + $("#slider-range").slider("values", 1));
-        $("#min_price").val($("#slider-range").slider("values", 0));
-        $("#max_price").val($("#slider-range").slider("values", 1));
-
-        // Prevent the price filter form from submitting normally
-        $('#price-filter-form').on('submit', function(e) {
-            e.preventDefault();
-            updateProducts($('#filter-category').val(), $('#min_price').val(), $('#max_price').val());
-        });
-
-
-        // Function to update product list via AJAX
-        function updateProducts(category, min_price, max_price) {
-            $.ajax({
-                url: "{{ route('products') }}",
-                type: "GET",
-                data: {
-                    category: category,
-                    min_price: min_price,
-                    max_price: max_price
-                },
-                success: function(data) {
-                    $("#product-grid-container").html(data);
-                },
-                error: function(xhr, status, error) {
-                    console.error("AJAX request failed:", status, error);
-                    // Optionally display an error message to the user
-                }
+    document.querySelectorAll('.category-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const category = btn.dataset.category || '';
+            document.getElementById('filter-category').value = category;
+            updateProducts(category, document.getElementById('min_price').value, document.getElementById('max_price').value);
+            document.querySelectorAll('.category-filter').forEach((b) => {
+                b.classList.toggle('bg-white', b === btn);
+                b.classList.toggle('font-semibold', b === btn);
+                b.classList.toggle('text-ink', b === btn);
+                b.classList.toggle('text-mist', b !== btn);
             });
-        }
+        });
     });
+
+    document.getElementById('price-filter-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        updateProducts(
+            document.getElementById('filter-category').value,
+            document.getElementById('min_price').value,
+            document.getElementById('max_price').value
+        );
+    });
+
+    async function updateProducts(category, min_price, max_price) {
+        try {
+            const { data } = await window.axios.get("{{ route('products') }}", {
+                params: { category, min_price, max_price },
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+            document.getElementById('product-grid-container').innerHTML = data;
+        } catch (err) {
+            console.error(err);
+        }
+    }
 </script>
 
 @include('layout.footer')
