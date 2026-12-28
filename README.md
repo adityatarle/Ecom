@@ -1,30 +1,33 @@
-# SK Ornaments — Jewelry Ecommerce
+# SK Ornaments · Jewellery storefront
 
-Laravel storefront for **SK Ornaments** (Jaipur Gems): catalog, cart, wishlist, checkout, bookings, and customer account.
+**Laravel 11 · MySQL · Blade · Tailwind CSS · Axios · Razorpay**
 
-**Author:** [Aditya Tarle](https://github.com/adityatarle)
+Customers browse jewellery, save items to a wishlist and complete a booking using cash on delivery or online payment. The storefront tracks stock through checkout, including the case where payment is cancelled after an item has been reserved.
 
-## Stack
+## Checkout and inventory
 
-- PHP 8.1+ / Laravel 11
-- MySQL
-- Blade + Tailwind CSS 3 + Vite
-- Axios (cart / wishlist AJAX)
-- Razorpay (Card, UPI, Netbanking, Wallet) + Cash on Delivery
+~~~mermaid
+flowchart TD
+  A[Authenticated checkout] --> B[Lock product rows and check stock]
+  B --> C{Stock available?}
+  C -->|No| D[Reject checkout]
+  C -->|Yes| E[Reserve stock]
+  E --> F{Payment method}
+  F -->|Cash on delivery| G[Confirm booking]
+  F -->|Online| H[Razorpay checkout]
+  H -->|Verified payment| G
+  H -->|Cancelled or failed| I[Cancel and restore stock]
+~~~
 
-## Features
+[Checkout services](app/Services) handle the stock and payment workflow. [Web routes](routes/web.php) connect the catalogue, cart, wishlist and customer account to the [controllers](app/Http/Controllers).
 
-- Tailwind storefront (home, products, PDP, cart, wishlist, checkout)
-- Customer profile / account dashboard
-- Promo codes: `SK10`, `JAIPUR15`, `WELCOME5`
-- Checkout payments: COD + Razorpay methods
-- Booking confirmation with booking number (`SK-…`)
-- Product stock with row-level locking (`SELECT … FOR UPDATE`) to prevent overselling
-- Admin area for catalog management
+## Storefront features
+
+Customers can review bookings in their account and use promotional codes such as SK10, JAIPUR15 and WELCOME5. Administrators manage the catalogue separately.
 
 ## Requirements
 
-- PHP 8.1+ with extensions used by Laravel
+- PHP 8.2+ with extensions used by Laravel
 - Composer
 - Node.js 18+
 - MySQL
@@ -47,8 +50,8 @@ DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=sk
-DB_USERNAME=root
-DB_PASSWORD=
+DB_USERNAME=your_local_user
+DB_PASSWORD=your_local_password
 ```
 
 Run migrations (and seed if you use seeders):
@@ -70,7 +73,7 @@ npm run dev
 
 ## Razorpay
 
-Add test/live keys from the [Razorpay Dashboard](https://dashboard.razorpay.com/app/keys):
+For local testing, use test keys from the [Razorpay Dashboard](https://dashboard.razorpay.com/app/keys):
 
 ```env
 RAZORPAY_KEY_ID=rzp_test_xxxxx
@@ -96,6 +99,17 @@ Without keys, **COD still works**; online methods stay disabled on checkout.
 ## Stock & concurrency
 
 Orders decrement `products.stock` inside a DB transaction using `lockForUpdate()` so concurrent checkouts cannot oversell the same units.
+
+## Manual checkout checks
+
+Use sample products and Razorpay test mode. These are expected outcomes to verify locally.
+
+| Scenario | Expected result |
+| --- | --- |
+| Cash on delivery without gateway keys | A booking is created without opening Razorpay. |
+| Two buyers request the last unit | Only one checkout can reserve it. |
+| Online payment is cancelled | The order is cancelled and the reserved quantity returns to stock. |
+| Online payment succeeds | The booking is confirmed after signature verification. |
 
 ## Main routes
 
